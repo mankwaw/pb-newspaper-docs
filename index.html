@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>PB Newspaper — User Guide</title>
+<!-- PB Newspaper Documentation 0.7.4-beta -->
+<meta name="description" content="Professional end-user documentation for PB Newspaper Modern: setup, customization, homepage builder, pages, Newsroom, live, advertising, images and license.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#2323d6;--deep:#0a0a45;--red:#e02b20;--gold:#f2b01e;--bg:#f7f7fb;--panel:#fff;--ink:#12121c;--ink2:#44445a;--ink3:#76768c;--line:#e3e3ee;--chip:#eeeef7;--code:#0d0d2b;--shadow:0 14px 40px rgba(10,10,69,.10);--r:16px;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--brand:#8b8bff;--bg:#0b0b16;--panel:#141424;--ink:#f2f2f8;--ink2:#c4c4d6;--ink3:#9a9ab2;--line:#26263c;--chip:#1d1d33;--code:#07071c;--shadow:0 14px 40px rgba(0,0,0,.45);color-scheme:dark}}
+:root[data-theme=dark]{--brand:#8b8bff;--bg:#0b0b16;--panel:#141424;--ink:#f2f2f8;--ink2:#c4c4d6;--ink3:#9a9ab2;--line:#26263c;--chip:#1d1d33;--code:#07071c;--shadow:0 14px 40px rgba(0,0,0,.45);color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Archivo,system-ui,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:var(--brand)}button,input,select,summary{min-height:40px;font:inherit}
+#progress{position:fixed;inset:0 auto auto 0;height:3px;background:linear-gradient(90deg,var(--red),var(--gold));width:0;z-index:80}
+.topbar{position:fixed;inset:0 0 auto 0;height:64px;z-index:70;display:flex;align-items:center;gap:14px;padding:0 18px;background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar img.logo{height:42px;width:auto}.topbar .ver{background:var(--chip);border:1px solid var(--line);padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;color:var(--ink2)}
+.topbar .sp{flex:1}.iconbtn{width:42px;height:42px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:11px;cursor:pointer;font-size:18px}
+#menuBtn{display:none}
+.layout{display:grid;grid-template-columns:292px minmax(0,1fr) 220px;gap:0;max-width:1440px;margin:0 auto;padding-top:64px}
+/* Sidebar */
+aside.side{position:sticky;top:64px;height:calc(100dvh - 64px);overflow:auto;padding:22px 18px 40px;border-right:1px solid var(--line);background:var(--panel)}
+.searchbox{position:relative}.searchbox input{width:100%;padding:11px 40px 11px 38px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);outline:none}
+.searchbox input:focus{border-color:var(--brand)}.searchbox:before{content:"⌕";position:absolute;left:13px;top:7px;font-size:20px;color:var(--ink3)}
+.searchbox kbd{position:absolute;right:10px;top:11px;font:11px "JetBrains Mono";background:var(--chip);border:1px solid var(--line);border-radius:5px;padding:2px 6px;color:var(--ink3)}
+#results{margin-top:8px;display:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+#results a{display:block;padding:10px 13px;text-decoration:none;color:var(--ink);font-size:14px;border-bottom:1px solid var(--line)}#results a:last-child{border:0}#results a:hover,#results a b{color:var(--brand)}#results small{display:block;color:var(--ink3)}
+.navgroup{margin-top:22px}.navgroup>button{width:100%;display:flex;justify-content:space-between;align-items:center;background:none;border:0;color:var(--ink3);font-size:11.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;cursor:pointer;padding:6px 8px;min-height:36px}
+.navgroup nav{display:grid;gap:2px}.navgroup nav a{display:flex;gap:9px;align-items:center;padding:8px 10px;border-radius:9px;color:var(--ink2);text-decoration:none;font-size:14.5px;font-weight:550;min-height:38px}
+.navgroup nav a:hover{background:var(--chip);color:var(--ink)}.navgroup nav a.active{background:var(--deep);color:#fff}
+.navgroup nav a .n{font:11px "JetBrains Mono";opacity:.55;width:18px}
+.sidefoot{margin-top:26px;background:var(--deep);color:#fff;border-radius:14px;padding:16px}.sidefoot b{display:block}.sidefoot p{font-size:13px;color:#c9c9ee;margin:6px 0 12px}
+.sidefoot a{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:700;font-size:13.5px;padding:9px 14px;border-radius:9px;min-height:38px}
+/* Main */
+main{min-width:0;padding:38px clamp(20px,4.5vw,58px) 70px}
+.wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:var(--red);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+h1{font-family:Newsreader,Georgia,serif;font-size:clamp(38px,5.4vw,58px);line-height:1.04;margin:10px 0 14px;letter-spacing:-.01em}
+.lede{font-size:19px;color:var(--ink2);max-width:680px}
+.herocta{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 8px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--brand);color:#fff!important;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:11px;border:1.5px solid var(--brand);cursor:pointer;min-height:46px}
+.btn.ghost{background:transparent;color:var(--ink)!important;border-color:var(--line)}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0 8px}
+.quick a{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;text-decoration:none;color:var(--ink)}
+.quick a:hover{border-color:var(--brand)}.quick .ic{font-size:22px}.quick b{display:block;margin:8px 0 4px}.quick span{font-size:13.5px;color:var(--ink2)}
+section.doc{padding-top:54px}section.doc>h2{font-family:Newsreader,Georgia,serif;font-size:clamp(28px,3.6vw,38px);line-height:1.12;margin:6px 0 12px}
+section.doc h3{font-size:19px;margin:28px 0 8px}section.doc p,section.doc li{color:var(--ink2)}section.doc b,section.doc strong{color:var(--ink)}
+.kicker{font:700 11.5px "JetBrains Mono";color:var(--brand);letter-spacing:.1em;text-transform:uppercase}
+.callout{display:flex;gap:13px;border-radius:14px;padding:16px 18px;margin:20px 0;border:1px solid var(--line);background:var(--panel)}
+.callout .ic{font-size:19px}.callout p{margin:0;font-size:14.5px}
+.callout.tip{border-color:#bfe3c8;background:color-mix(in srgb,#2e9e5b 8%,var(--panel))}
+.callout.warn{border-color:#f3d29a;background:color-mix(in srgb,var(--gold) 10%,var(--panel))}
+.callout.note{border-color:#c7c7f5;background:color-mix(in srgb,var(--brand) 7%,var(--panel))}
+.steps{counter-reset:s;list-style:none;padding:0;margin:20px 0;display:grid;gap:0}
+.steps li{counter-increment:s;position:relative;padding:4px 0 20px 52px;color:var(--ink2)}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-weight:800}
+.steps li:after{content:"";position:absolute;left:17px;top:42px;bottom:2px;width:2px;background:var(--line)}.steps li:last-child:after{display:none}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--chip);padding:2px 7px;border-radius:6px;color:var(--ink)}
+.path{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--chip);border:1px solid var(--line);padding:5px 11px;border-radius:9px;font-size:13.5px;font-weight:650;color:var(--ink);margin:2px 0}
+.path i{color:var(--ink3);font-style:normal}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:18px 0;font-size:14.5px;display:table}
+th,td{text-align:left;padding:12px 15px;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--chip);font-size:12px;letter-spacing:.07em;text-transform:uppercase}tr:last-child td{border:0}td{color:var(--ink2)}
+.check{list-style:none;padding:0;display:grid;gap:9px}.check li{padding-left:32px;position:relative}.check li:before{content:"✓";position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:#2e9e5b;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800}
+figure.shot{margin:24px 0;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.browserbar{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--chip)}
+.browserbar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.browserbar i:nth-child(2){background:#febc2e}.browserbar i:nth-child(3){background:#28c840}
+.browserbar span{margin-left:8px;flex:1;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:12px "JetBrains Mono";color:var(--ink3);padding:5px 11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+figure.shot img{width:100%;display:block}figcaption{padding:11px 16px;font-size:13px;color:var(--ink3);border-top:1px solid var(--line)}
+figcaption b{color:var(--ink2)}
+.demo{background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:20px;margin:24px 0;box-shadow:var(--shadow)}
+.demo-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.demo-head b{font-size:15px}.live-dot{width:9px;height:9px;border-radius:50%;background:var(--red);animation:pulse 1.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(224,43,32,.45)}70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.demo-head span{font-size:12.5px;color:var(--ink3)}.demo-head .sp{flex:1}
+.smallbtn{background:var(--chip);border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:7px 13px;font-weight:700;font-size:13px;cursor:pointer;min-height:38px}
+.smallbtn.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+.codeblock{background:var(--code);color:#d9d9ff;border-radius:14px;padding:18px;overflow:auto;font:13.5px/1.7 "JetBrains Mono";position:relative;margin:18px 0;white-space:pre}
+.codeblock .copy{position:absolute;top:10px;right:10px;background:#ffffff22;color:#fff;border:1px solid #ffffff44;border-radius:8px;padding:5px 11px;font-size:12px;cursor:pointer;min-height:34px}
+/* TOC */
+aside.toc{position:sticky;top:64px;height:calc(100dvh - 64px);overflow:auto;padding:34px 20px;font-size:13.5px}
+.toc b{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+.toc a{display:block;color:var(--ink2);text-decoration:none;padding:6px 0 6px 12px;border-left:2px solid var(--line)}
+.toc a:hover,.toc a.active{color:var(--brand);border-color:var(--brand)}
+/* wizard demo */
+.wiz-steps{display:flex;gap:6px;margin-bottom:16px}.wiz-steps i{flex:1;height:6px;border-radius:99px;background:var(--chip)}.wiz-steps i.done{background:var(--brand)}
+.wiz-card{border:1px solid var(--line);border-radius:14px;padding:22px;min-height:168px;background:var(--bg)}
+.wiz-card h4{margin:0 0 8px;font-size:19px}.wiz-card p{margin:0;color:var(--ink2);font-size:14.5px}
+.wiz-opts{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.wiz-opts span{border:1.5px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 14px;font-size:13.5px;font-weight:650}.wiz-opts span.sel{border-color:var(--brand);color:var(--brand)}
+.wiz-nav{display:flex;justify-content:space-between;align-items:center;margin-top:16px}.wiz-nav small{color:var(--ink3)}
+/* builder demo */
+.builder{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.blocklist{display:grid;gap:8px;align-content:start}
+.blk{display:flex;align-items:center;gap:9px;border:1.5px solid var(--line);background:var(--bg);border-radius:11px;padding:9px 12px;font-size:14px;font-weight:650;cursor:grab}
+.blk.drag{opacity:.45;border-color:var(--brand)}.blk .grip{color:var(--ink3);cursor:grab}.blk .sp{flex:1}
+.blk button{width:34px;height:34px;min-height:34px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;cursor:pointer}
+.blk.off{opacity:.45}.blk .eye{font-size:14px}
+.minisite{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#fff;color:#12121c;align-self:start}
+.minisite .mhead{background:var(--deep);color:#fff;padding:11px 14px;font-weight:900;display:flex;justify-content:space-between;font-size:14px}
+.minisite .mhead em{color:var(--gold);font-style:normal}
+.msec{padding:11px 14px;border-bottom:1px dashed #e3e3ee;font-size:13px}.msec b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--brand)}
+.msec .bars i{display:block;height:7px;border-radius:99px;background:#e8e8f2;margin-top:6px}.msec .bars i:nth-child(2){width:72%}.msec .bars i:nth-child(3){width:48%}
+/* palette demo */
+.swatches{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.swatch{width:52px;height:52px;border-radius:13px;border:3px solid transparent;cursor:pointer;padding:0;position:relative}
+.swatch.on{border-color:var(--ink)}.swatch span{position:absolute;inset:auto 0 -22px;font-size:10.5px;color:var(--ink2);font-weight:700}
+.palette-stage{margin-top:30px}
+/* pages demo */
+.togglerow{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.togglerow b{min-width:120px}.togglerow small{color:var(--ink3);flex:1;min-width:150px}
+.switch{position:relative;width:52px;height:30px;flex:none}.switch input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer;min-height:30px}
+.switch i{position:absolute;inset:0;background:var(--chip);border:1px solid var(--line);border-radius:99px;transition:.2s;pointer-events:none}
+.switch i:after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:.2s}
+.switch input:checked+i{background:#2e9e5b}.switch input:checked+i:after{transform:translateX(22px)}
+.menumock{display:flex;gap:4px;flex-wrap:wrap;background:var(--deep);border-radius:11px;padding:10px 12px;margin-top:16px}
+.menumock span{color:#fff;font-size:13.5px;font-weight:650;padding:6px 11px;border-radius:7px}.menumock span:first-child{background:var(--red)}
+.menumock span.gone{display:none}
+/* live demo */
+.player{position:relative;border-radius:14px;overflow:hidden;background:radial-gradient(120% 140% at 20% 0%,#2b2bb8,#0a0a45 60%);color:#fff;aspect-ratio:16/8.2;display:grid;place-items:center;text-align:center}
+.player .play{width:72px;height:72px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-size:26px;cursor:pointer;border:0;color:#fff;animation:pulse 1.8s infinite}
+.player .badge{position:absolute;top:14px;left:14px;background:var(--red);font-weight:800;font-size:12px;letter-spacing:.08em;padding:5px 11px;border-radius:7px}
+.player .badge.replay{background:#444}.player .badge.soon{background:var(--gold);color:#221a00}.player .badge.off{background:#ffffff33}
+.player .score{position:absolute;bottom:44px;left:14px;background:#000a;border-radius:9px;padding:7px 12px;font:700 13px "JetBrains Mono"}
+.ticker{position:absolute;left:0;right:0;bottom:0;background:#000c;overflow:hidden;white-space:nowrap;padding:7px 0;font-size:13px}
+.ticker div{display:inline-block;animation:tick 22s linear infinite;padding-left:100%}
+@keyframes tick{to{transform:translateX(-100%)}}
+.statebtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+/* newsroom demo */
+.nr{display:grid;grid-template-columns:150px 1fr;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.nr-side{background:var(--deep);color:#fff;padding:16px 12px;display:grid;gap:4px;align-content:start}
+.nr-side b{margin-bottom:8px}.nr-side span{font-size:13.5px;padding:7px 9px;border-radius:8px;color:#c9c9ee}.nr-side span.on{background:#ffffff22;color:#fff;font-weight:700}
+.nr-main{padding:18px;background:var(--bg)}.nr-main h4{margin:0 0 10px}
+.fakeinput{background:var(--panel);border:1.5px solid var(--line);border-radius:10px;padding:11px 14px;font-size:14.5px;min-height:46px}
+.caret:after{content:"▍";color:var(--brand);animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+.nr-meta{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.nr-meta span{background:var(--chip);border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:12.5px;font-weight:650}
+.published{display:none;background:#e7f6ec;border:1px solid #bfe3c8;color:#14532d;border-radius:11px;padding:12px 15px;font-size:14px;font-weight:650;margin-top:14px}
+.published.show{display:block;animation:pop .35s}@keyframes pop{from{transform:scale(.97);opacity:0}}
+/* ads map */
+.admap{display:grid;grid-template-columns:1fr 190px;gap:16px}
+.adpage{border:1px solid var(--line);border-radius:13px;padding:14px;display:grid;gap:10px;background:var(--bg)}
+.adslot{border:2px dashed #c9c9e8;border-radius:10px;padding:12px;text-align:center;font:700 12px "JetBrains Mono";color:var(--ink3);cursor:pointer;background:var(--panel);min-height:44px;width:100%}
+.adslot:hover,.adslot.on{border-color:var(--red);color:var(--red);background:color-mix(in srgb,var(--red) 6%,var(--panel))}
+.adcols{display:grid;grid-template-columns:1fr 150px;gap:10px}.adtext i{display:block;height:9px;background:var(--chip);border-radius:99px;margin-bottom:8px}.adtext i:nth-child(2n){width:78%}
+.adinfo{background:var(--deep);color:#fff;border-radius:13px;padding:17px;align-self:start}.adinfo b{font-size:16px}.adinfo p{color:#c9c9ee;font-size:13.5px;margin:7px 0 0}.adinfo .size{font:800 22px "JetBrains Mono";color:var(--gold)}
+/* image demo */
+.ba{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.ba img{width:100%;display:block;aspect-ratio:16/7;object-fit:cover;object-position:top}
+.ba .after{position:absolute;inset:0;overflow:hidden}.ba .after img{width:100%}
+.ba input[type=range]{position:absolute;left:14px;right:14px;bottom:12px;width:calc(100% - 28px);accent-color:var(--red);min-height:36px}
+.ba .tag{position:absolute;top:12px;background:#000b;color:#fff;font:700 11.5px "JetBrains Mono";padding:5px 10px;border-radius:7px}.ba .tag.l{left:12px}.ba .tag.r{right:12px}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:13px;padding:15px;text-align:center}.stat b{font-size:24px;display:block}.stat span{font-size:12.5px;color:var(--ink3)}
+/* faq */
+details.faq{background:var(--panel);border:1px solid var(--line);border-radius:13px;margin-bottom:10px;overflow:hidden}
+details.faq summary{cursor:pointer;padding:16px 18px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+details.faq summary::-webkit-details-marker{display:none}details.faq summary:after{content:"+";font-size:20px;color:var(--brand)}
+details.faq[open] summary:after{content:"–"}details.faq .a{padding:0 18px 17px;color:var(--ink2);font-size:15px}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
+.plan{background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:24px}.plan.hot{border-color:var(--brand);box-shadow:var(--shadow)}
+.plan .price{font-size:40px;font-weight:900}.plan .price small{font-size:14px;color:var(--ink3);font-weight:600}
+.prevnext{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:60px}
+.prevnext a{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;text-decoration:none;color:var(--ink)}
+.prevnext small{color:var(--ink3);text-transform:uppercase;letter-spacing:.1em;font-size:11px;font-weight:800}.prevnext b{display:block;margin-top:5px}
+footer.docfoot{margin-top:44px;border-top:1px solid var(--line);padding-top:22px;color:var(--ink3);font-size:13.5px;display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
+#toTop{position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:46px;height:46px;border-radius:50%;border:0;background:var(--deep);color:#fff;font-size:19px;cursor:pointer;box-shadow:var(--shadow);display:none;z-index:60}
+.scrim{display:none}
+@media(max-width:1180px){.layout{grid-template-columns:292px minmax(0,1fr)}aside.toc{display:none}}
+@media(max-width:860px){
+ #menuBtn{display:block}.topbar .ver{display:none}
+ .layout{grid-template-columns:minmax(0,1fr)}
+ aside.side{position:fixed;z-index:65;left:0;top:64px;width:min(320px,86vw);display:none;box-shadow:var(--shadow)}
+ aside.side.open{display:block}
+ .scrim{display:block;position:fixed;inset:64px 0 0;background:#0007;z-index:64;opacity:0;pointer-events:none;transition:.25s}.scrim.on{opacity:1;pointer-events:auto}
+ .quick,.builder,.admap,.plans,.prevnext{grid-template-columns:1fr}
+ .statgrid{grid-template-columns:1fr 1fr 1fr}.nr{grid-template-columns:1fr}.nr-side{display:flex;flex-wrap:wrap}
+ table{display:block;overflow-x:auto}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{.topbar,aside.side,aside.toc,#toTop,#progress,.demo-head .smallbtn{display:none!important}.layout{grid-template-columns:1fr;padding:0}body{background:#fff}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header class="topbar">
+ <button class="iconbtn" id="menuBtn" aria-label="Open navigation">☰</button>
+ <img class="logo" src="assets/logo.png" alt="PB Newspaper">
+ <span class="ver">User Guide · v0.7.3-beta</span>
+ <div class="sp"></div>
+ <button class="iconbtn" id="themeBtn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="layout">
+<aside class="side" id="sidebar">
+ <div class="searchbox"><input id="search" type="search" placeholder="Search the guide…" aria-label="Search the guide"><kbd>/</kbd></div>
+ <div id="results" role="listbox"></div>
+ <div id="nav"></div>
+ <div class="sidefoot"><b>Need a hand?</b><p>Send your theme &amp; Core versions, WordPress/PHP versions, site language and a screenshot of the issue.</p><a href="#support">Contact support →</a></div>
+</aside>
+<main><div class="wrap">
+ <p class="eyebrow">PB Newspaper Modern · Documentation</p>
+ <h1>Run your news portal like a newsroom.</h1>
+ <p class="lede">The complete end-user guide: install in minutes, shape the homepage with a drag-and-drop builder, publish from the frontend Newsroom, go live, sell advertising — no code required.</p>
+ <div class="herocta"><a class="btn" href="#setup-assistant">Start with the Setup Assistant</a><a class="btn ghost" href="#homepage-builder">▶ Try the builder demo</a></div>
+ <div class="quick">
+  <a href="#install"><span class="ic">⬇️</span><b>Install</b><span>Theme + Core plugin, requirements and first steps.</span></a>
+  <a href="#newsroom"><span class="ic">🗞️</span><b>Newsroom</b><span>Publish news, video and live without wp-admin.</span></a>
+  <a href="#advertising"><span class="ic">📣</span><b>Advertising</b><span>8 ready-made positions, leaderboard &amp; MPU.</span></a>
+ </div>
+ <figure class="shot">
+  <div class="browserbar"><i></i><i></i><i></i><span>yourportal.com — homepage screenshot</span></div>
+  <img src="assets/homepage.png" alt="PB Newspaper Modern Theme cover artwork">
+  <figcaption><b>Screenshot placeholder.</b> Theme cover artwork — replace this frame with a capture of your live homepage (ticker, rotating hero, category sections and Most Read) when publishing the guide.</figcaption>
+ </figure>
+
+<section class="doc" id="overview" data-title="Overview" data-keys="what is pb newspaper features portal news sports entertainment">
+ <p class="kicker">Getting started</p><h2>Overview</h2>
+ <p><b>PB Newspaper Modern</b> is a WordPress theme for news, sports and entertainment portals, by <b>PB Design System</b>. It ships with the <b>PB Newspaper Core</b> plugin, which adds programmes, videos, advertisements, a photo gallery and a view counter. Without the plugin, the portal still works with news only.</p>
+ <ul class="check">
+  <li>Editorial homepage — ticker, rotating hero, category sections, real Most Read, live band, videos, today's schedule and newsletter.</li>
+  <li>Frontend <b>Newsroom</b> so authors publish without ever seeing wp-admin.</li>
+  <li>Live page with YouTube/Vimeo/HLS or the optional YetuStream broadcast plugin.</li>
+  <li>Advertising in 8 positions, automatic image optimisation and instant cache purging.</li>
+  <li>Light/dark mode, mobile bottom navigation, partners and contacts — empty until you fill them.</li>
+  <li>English by default, with Portuguese, French and Spanish translations included.</li>
+ </ul>
+ <div class="callout note"><span class="ic">🌍</span><p><b>Language follows WordPress.</b> Set <span class="path">Settings <i>›</i> General <i>›</i> Site Language</span> and the whole portal — including Newsroom/Login titles and URLs — follows it. A multilingual plugin (WPML, Polylang) can switch language per visitor.</p></div>
+</section>
+
+<section class="doc" id="requirements" data-title="Requirements" data-keys="wordpress php version hosting server gd imagick webp">
+ <p class="kicker">Getting started</p><h2>Requirements</h2>
+ <table><tr><th>Requirement</th><th>Minimum</th><th>Notes</th></tr>
+ <tr><td>WordPress</td><td>6.0</td><td>Keep WordPress and plugins updated.</td></tr>
+ <tr><td>PHP</td><td>8.1</td><td>Ask your host to enable a current PHP version.</td></tr>
+ <tr><td>PB Newspaper Core</td><td>Included</td><td>Required for programmes, videos, ads and gallery.</td></tr>
+ <tr><td>Image library</td><td>GD or Imagick</td><td>With WebP support for automatic image optimisation.</td></tr>
+ <tr><td>Permalinks</td><td>Post name</td><td><span class="path">Settings <i>›</i> Permalinks</span></td></tr></table>
+</section>
+
+<section class="doc" id="install" data-title="Install & activate" data-keys="upload zip theme plugin child theme activate">
+ <p class="kicker">Getting started</p><h2>Install &amp; activate</h2>
+ <ol class="steps">
+  <li><b>Install the Core plugin.</b> <span class="path">Plugins <i>›</i> Add New <i>›</i> Upload Plugin</span> — choose <code>pb-newspaper-core.zip</code> and activate it.</li>
+  <li><b>Install the theme.</b> <span class="path">Appearance <i>›</i> Themes <i>›</i> Add New <i>›</i> Upload Theme</span> — choose <code>pb-newspaper-modern.zip</code> and activate it.</li>
+  <li><b>Optional: child theme.</b> Upload and activate the child theme if you plan your own CSS or code, so updates never overwrite your changes.</li>
+  <li><b>Site basics.</b> Name, tagline and timezone in <span class="path">Settings <i>›</i> General</span>. The top-bar clock and programme grid follow that timezone.</li>
+  <li><b>Permalinks &amp; homepage.</b> <span class="path">Settings <i>›</i> Permalinks</span> → <b>Post name</b>; <span class="path">Settings <i>›</i> Reading</span> → latest posts on the homepage.</li>
+ </ol>
+ <div class="callout tip"><span class="ic">✨</span><p>On first activation the <b>Setup Assistant</b> opens automatically and creates your standard pages, categories and menus. You can skip it and re-run it any time.</p></div>
+</section>
+
+<section class="doc" id="setup-assistant" data-title="Setup Assistant" data-keys="wizard first use pages categories menus logo colors skip resume rerun duplicate">
+ <p class="kicker">Getting started</p><h2>Setup Assistant</h2>
+ <p>The first-use wizard lives at <span class="path">PB Newspaper <i>›</i> Setup Assistant</span>. In eight short steps it builds a working portal — and it is safe to re-run: existing pages, categories and menus are recognised and migrated, never duplicated.</p>
+ <div class="demo" id="wizDemo">
+  <div class="demo-head"><span class="live-dot"></span><b>Animated demo — Setup Assistant</b><span>Auto-plays · use Back / Next to explore</span><div class="sp"></div><button class="smallbtn" id="wizReplay">↻ Replay</button></div>
+  <div class="wiz-steps" id="wizDots"></div>
+  <div class="wiz-card"><h4 id="wizTitle"></h4><p id="wizText"></p><div class="wiz-opts" id="wizOpts"></div></div>
+  <div class="wiz-nav"><button class="smallbtn" id="wizBack">← Back</button><small id="wizCount"></small><button class="smallbtn on" id="wizNext">Next →</button></div>
+ </div>
+ <h3>Good to know</h3>
+ <ul>
+  <li><b>Save &amp; resume.</b> Progress is saved — close the wizard and continue later, or skip setup entirely.</li>
+  <li><b>Localized pages.</b> About, Advertising, Gallery, Programs, Newsroom and Login are created published, with titles and slugs in your site language.</li>
+  <li><b>No duplicates, ever.</b> Existing standard pages are recognised by template, markers or known PT/EN/FR/ES slugs and migrated to the chosen language.</li>
+  <li><b>Categories in your language.</b> Step 4 offers the standard set (World, Politics, Health, Education, Business, Opinion, News…) selected by default; Finish creates the missing ones and renames/merges old ones — slug included (<code>internacional</code> → <code>world</code>).</li>
+  <li><b>Demo content is always English</b> and asks for a backup confirmation before importing.</li>
+ </ul>
+</section>
+
+<section class="doc" id="demos" data-title="Demos & presets" data-keys="import demo jornal tv desporto preset one click remove demo">
+ <p class="kicker">Getting started</p><h2>Demos &amp; presets</h2>
+ <p>Prefer to start from a finished portal? <span class="path">PB Newspaper <i>›</i> Demos and presets</span> imports a complete demo in one click — categories, news, programmes, videos, gallery, placeholder ads, menus and pages, with theme-generated images (no stock photos to license).</p>
+ <table><tr><th>Demo</th><th>Best for</th></tr>
+ <tr><td><b>Jornal Clássico</b></td><td>Classic newspaper layout, text-first.</td></tr>
+ <tr><td><b>TV / Streaming</b></td><td>Broadcast portals led by live and video.</td></tr>
+ <tr><td><b>Desporto</b></td><td>Sports portals with scores and fixtures.</td></tr></table>
+ <div class="callout warn"><span class="ic">⚠️</span><p><b>Back up first</b> when importing into a site that already has content. Re-importing never duplicates, and <b>Remove demo content</b> deletes only demo items — your own content is untouched.</p></div>
+ <p>Presets (Jornal, TV, Desporto, Revista, Minimal) change only the look — colours, fonts and header — without touching content.</p>
+</section>
+
+<section class="doc" id="customize" data-title="Customize" data-keys="colors palettes typography fonts header logo identity customizer live preview category colors">
+ <p class="kicker">Make it yours</p><h2>Customize</h2>
+ <p>Everything visual lives under <span class="path">PB Newspaper</span> in wp-admin, organised in sections: Identity, Colors, Typography, Header, Homepage, Article, Live/Video/Gallery, Advertising, Footer &amp; partners, Newsroom, Performance &amp; SEO, Demos, License and Import/Export. <span class="path">Appearance <i>›</i> Customize</span> gives a <b>live preview</b> for colours, fonts, header and identity. Factory defaults are the original design — nothing changes until you touch it.</p>
+ <h3>Logo &amp; identity</h3>
+ <p>Upload your logo in <span class="path">Customize <i>›</i> Site Identity</span>. Without a logo, the site name appears as text. The same screen sets the site icon (favicon).</p>
+ <h3>Colours</h3>
+ <p>Pick one of <b>8 palettes</b> or set your own brand colours, plus a colour per category used on labels and section headers. Try it:</p>
+ <div class="demo">
+  <div class="demo-head"><span class="live-dot"></span><b>Interactive demo — colour palettes</b><span>Tap a palette to repaint the portal</span></div>
+  <div class="swatches" id="swatches"></div>
+  <div class="palette-stage"><div class="minisite" id="paletteSite">
+   <div class="mhead"><span>PB <em>NEWS</em></span><span style="font-weight:600;font-size:12px">LIVE ●</span></div>
+   <div class="msec"><b data-pcol>Politics</b><span style="font-family:Newsreader,serif;font-size:17px;font-weight:700">City council approves the new transport plan</span><div class="bars"><i></i><i></i></div></div>
+   <div class="msec"><b data-pcol>Sport</b><span style="font-family:Newsreader,serif;font-size:15px;font-weight:700">Derby decided in the final minutes</span><div class="bars"><i></i><i></i></div></div>
+  </div></div>
+ </div>
+ <h3>Typography &amp; header</h3>
+ <ul>
+  <li>Headline and body fonts with sizes for desktop and mobile.</li>
+  <li><b>4 header styles</b>, top bar with clock, breaking ticker and social icons (shown only when you add the URLs).</li>
+  <li>Article options: reading progress, text-size controls, share buttons, related stories and sidebar widgets.</li>
+  <li>Footer columns, partners strip and contacts — empty fields are simply hidden.</li>
+ </ul>
+ <div class="callout tip"><span class="ic">💾</span><p><b>Export before big changes.</b> <span class="path">PB Newspaper <i>›</i> Import/Export</span> saves all settings as JSON. Import restores them; Factory reset returns to defaults.</p></div>
+</section>
+
+<section class="doc" id="homepage-builder" data-title="Homepage builder" data-keys="drag drop blocks reorder sections category count columns toggle">
+ <p class="kicker">Make it yours</p><h2>Homepage builder</h2>
+ <p>At <span class="path">PB Newspaper <i>›</i> 5. Homepage</span> you compose the front page from blocks: drag to reorder (↑ ↓ buttons on mobile), switch blocks on or off, remove them, add new ones — including repeatable category sections — and set each block's title, category, item count and columns. Nothing changes on the site until you save.</p>
+ <div class="demo">
+  <div class="demo-head"><span class="live-dot"></span><b>Interactive demo — drag the blocks</b><span>Or use ↑ ↓ · 👁 shows/hides a block</span></div>
+  <div class="builder">
+   <div class="blocklist" id="blockList"></div>
+   <div class="minisite" id="builderPreview"><div class="mhead"><span>PB <em>NEWS</em></span><span style="font-size:12px;font-weight:600">yourportal.com</span></div><div id="builderSections"></div></div>
+  </div>
+ </div>
+ <p>Typical blocks: breaking ticker, rotating hero, Most Read, Live band, Videos, Today's programmes, category sections, Exclusive and Newsletter.</p>
+</section>
+
+<section class="doc" id="pages" data-title="Pages: About, Advertising, Gallery, Programs" data-keys="about advertising gallery programs public hidden menu slug visibility sitemap 404">
+ <p class="kicker">Make it yours</p><h2>Pages you control</h2>
+ <p><b>About, Advertising, Gallery and Programs</b> are optional, fully editable pages. For each one, in <span class="path">PB Newspaper <i>›</i> 16. Pages</span>, you decide:</p>
+ <ul class="check">
+  <li><b>Public or hidden</b> — hidden pages leave every menu and the sitemap; their URL shows a 404 or redirects home.</li>
+  <li><b>Where they appear</b> — main menu, top bar and/or footer, independently.</li>
+  <li><b>Title and slug</b> — rename “About” to “The Station”, or <code>/about/</code> to <code>/who-we-are/</code>.</li>
+ </ul>
+ <div class="demo">
+  <div class="demo-head"><span class="live-dot"></span><b>Interactive demo — page visibility</b><span>Toggle a page and watch the menu</span></div>
+  <div id="pageToggles"></div>
+  <div class="menumock" id="menuMock"><span>Home</span><span>News</span><span>Sport</span><span data-page="about">About</span><span data-page="advertising">Advertising</span><span data-page="gallery">Gallery</span><span data-page="programs">Programs</span><span>Live</span></div>
+ </div>
+ <h3>What each page contains</h3>
+ <table><tr><th>Page</th><th>Built from</th></tr>
+ <tr><td><b>About</b></td><td>Editable blocks: hero, who we are, numbers, team, partners, contacts.</td></tr>
+ <tr><td><b>Advertising</b></td><td>Formats, advantages, how-it-works steps and optional prices — no invented prices; empty fields stay hidden.</td></tr>
+ <tr><td><b>Gallery</b></td><td>Albums with filters and lightbox; masonry, grid or list layout, columns and caption options.</td></tr>
+ <tr><td><b>Programs</b></td><td>Cards or list, with schedule, timeline, presenter, genre and time toggles.</td></tr></table>
+ <p>Demo imports enable all four pages in English; the Setup Assistant creates them in your site language.</p>
+</section>
+
+<section class="doc" id="newsroom" data-title="Newsroom panel" data-keys="authors publish frontend login painel redacao roles editor upload photos">
+ <p class="kicker">Publish</p><h2>Newsroom panel</h2>
+ <p>Authors work in the <b>Newsroom</b> after signing in — no wp-admin, no distractions. From one panel they publish <b>news, videos, programmes, live, ads and gallery albums</b> (up to 10 photos per upload). Authors publish directly by default; editors manage everything. Not using it? Disable it in <span class="path">PB Newspaper <i>›</i> Newsroom panel</span>.</p>
+ <div class="demo">
+  <div class="demo-head"><span class="live-dot"></span><b>Animated demo — publish a story</b><span>Watch a headline go live</span><div class="sp"></div><button class="smallbtn" id="nrReplay">↻ Replay</button></div>
+  <div class="nr">
+   <div class="nr-side"><b>🗞 Newsroom</b><span class="on">＋ New story</span><span>News</span><span>Videos</span><span>Programs</span><span>Live</span><span>Ads</span><span>Gallery</span></div>
+   <div class="nr-main"><h4>New story</h4>
+    <div class="fakeinput caret" id="nrTitle">&nbsp;</div>
+    <div class="nr-meta"><span>Category: Politics</span><span>Featured image ✓</span><span>Tags: city, transport</span></div>
+    <button class="btn" id="nrPublish" style="padding:10px 18px">Publish</button>
+    <div class="published" id="nrDone">✓ Published — the story is now on the homepage and in Most Read tracking.</div>
+   </div>
+  </div>
+ </div>
+ <h3>Names &amp; URLs follow the site language</h3>
+ <table><tr><th>Language</th><th>Newsroom</th><th>Login</th></tr>
+ <tr><td>English</td><td>Newsroom <code>/newsroom/</code></td><td>Login <code>/login/</code></td></tr>
+ <tr><td>Português</td><td>Painel da Redacção <code>/painel/</code></td><td>Entrar <code>/entrar/</code></td></tr>
+ <tr><td>Français</td><td>Rédaction <code>/redaction/</code></td><td>Connexion <code>/connexion/</code></td></tr>
+ <tr><td>Español</td><td>Redacción <code>/redaccion/</code></td><td>Iniciar sesión <code>/iniciar-sesion/</code></td></tr></table>
+ <p>Titles and slugs are customisable in <span class="path">PB Newspaper <i>›</i> Newsroom Panel</span> (empty = site language). Every old slug redirects permanently, so shared links never break. Clients who don't need a newsroom simply never see these pages.</p>
+</section>
+
+<section class="doc" id="live-video" data-title="Live, video & gallery" data-keys="youtube vimeo hls yetustream badge replay off air ticker scores sticker">
+ <p class="kicker">Publish</p><h2>Live, video &amp; gallery</h2>
+ <p>The Live page plays a <b>YouTube, Vimeo or HLS</b> source pasted in <span class="path">PB Newspaper <i>›</i> Live</span>. Connect the optional <b>YetuStream</b> plugin for an operator console, lower-third sticker, live ticker and real-time scores. The badge always tells the truth about the broadcast state:</p>
+ <div class="demo">
+  <div class="demo-head"><span class="live-dot"></span><b>Interactive demo — live states</b><span>Switch the broadcast state</span></div>
+  <div class="player">
+   <span class="badge" id="liveBadge">● LIVE</span>
+   <div><button class="play" id="playBtn" aria-label="Play">▶</button><p id="liveCaption" style="margin:14px 0 0;font-weight:700">Evening News — live now</p></div>
+   <span class="score" id="liveScore">HOME 2 – 1 AWAY · 78′</span>
+   <div class="ticker"><div>Breaking: city council approves transport plan +++ Derby decided in the final minutes +++ Weather: sunny weekend ahead +++</div></div>
+  </div>
+  <div class="statebtns" id="liveStates">
+   <button class="smallbtn on" data-state="live">● Live</button>
+   <button class="smallbtn" data-state="soon">Scheduled</button>
+   <button class="smallbtn" data-state="replay">Replay</button>
+   <button class="smallbtn" data-state="off">Off air</button>
+  </div>
+ </div>
+ <ul>
+  <li><b>Off air?</b> Visitors see an animated screen with the next programme instead of a black box.</li>
+  <li><b>Videos</b> use a click-to-play facade — pages stay fast until someone presses play.</li>
+  <li><b>Gallery</b> albums support filters, lightbox and captions; upload up to 10 photos at a time from the Newsroom.</li>
+ </ul>
+</section>
+
+<section class="doc" id="advertising" data-title="Advertising" data-keys="ads leaderboard mpu 728 300 positions banner monetize">
+ <p class="kicker">Grow</p><h2>Advertising</h2>
+ <p>Eight ready-made positions in the two standard formats. Manage creatives in the Newsroom or <span class="path">wp-admin <i>›</i> Ads</span>; each position can be disabled, and placeholders can be hidden so empty slots never show.</p>
+ <div class="demo">
+  <div class="demo-head"><span class="live-dot"></span><b>Interactive map — ad positions</b><span>Tap a slot</span></div>
+  <div class="admap">
+   <div class="adpage">
+    <button class="adslot" data-ad="top">LEADERBOARD · TOP</button>
+    <div class="adcols"><div class="adtext"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+     <div style="display:grid;gap:10px"><button class="adslot" data-ad="mostread">MPU · MOST READ</button><button class="adslot" data-ad="article">MPU · ARTICLE</button></div></div>
+    <button class="adslot" data-ad="band">LEADERBOARD · HOMEPAGE BAND</button>
+    <div class="adcols"><div class="adtext"><i></i><i></i><i></i><i></i></div>
+     <div style="display:grid;gap:10px"><button class="adslot" data-ad="category">MPU · CATEGORY</button><button class="adslot" data-ad="video">MPU · VIDEO</button></div></div>
+    <button class="adslot" data-ad="liveband">LEADERBOARD · LIVE BAND</button>
+    <button class="adslot" data-ad="live">MPU · LIVE PAGE</button>
+   </div>
+   <div class="adinfo"><span class="size" id="adSize">728×90</span><br><b id="adName">Leaderboard — Top</b><p id="adText">Above the header on every page. Your most visible inventory.</p></div>
+  </div>
+ </div>
+ <table><tr><th>Format</th><th>Size</th><th>Positions</th></tr>
+ <tr><td>Leaderboard</td><td>728×90</td><td>Top, homepage band, live band</td></tr>
+ <tr><td>MPU</td><td>300×250</td><td>Most Read, article, category, video, live</td></tr></table>
+ <p>Sell these positions from your <a href="#pages">Advertising page</a> — formats, advantages and optional prices are editable blocks.</p>
+</section>
+
+<section class="doc" id="images-performance" data-title="Images, cache & performance" data-keys="webp optimize resize 1600 exif cache purge cdn speed">
+ <p class="kicker">Grow</p><h2>Images, cache &amp; performance</h2>
+ <p>Every upload is automatically resized to a maximum of <b>1600px</b> and converted to <b>WebP quality 80</b> when the server supports it, with EXIF/GPS data stripped. Readers get the same picture at a fraction of the weight:</p>
+ <div class="demo">
+  <div class="demo-head"><span class="live-dot"></span><b>Demo — before / after optimisation</b><span>Drag the slider</span></div>
+  <div class="ba" id="ba">
+   <img src="assets/homepage.png" alt="Homepage before optimisation" style="filter:saturate(.55) brightness(1.06)">
+   <div class="after" id="baAfter"><img src="assets/homepage.png" alt="Homepage after optimisation"></div>
+   <span class="tag l">BEFORE · JPG 2.4 MB</span><span class="tag r">AFTER · WebP 186 KB</span>
+   <input type="range" id="baRange" min="0" max="100" value="55" aria-label="Before after slider">
+  </div>
+  <div class="statgrid">
+   <div class="stat"><b>−92%</b><span>file weight in this example</span></div>
+   <div class="stat"><b>1600px</b><span>maximum width</span></div>
+   <div class="stat"><b>q80</b><span>WebP quality</span></div>
+  </div>
+ </div>
+ <h3>Optimise the existing archive</h3>
+ <ol class="steps">
+  <li>Open <span class="path">PB Newspaper <i>›</i> Images</span> and check the server support status.</li>
+  <li>Run <b>Simulate</b> first to see what would change — nothing is modified.</li>
+  <li>Back up, then optimise in batches.</li>
+ </ol>
+ <h3>Cache</h3>
+ <p>Theme assets are versioned and the cache purges automatically whenever you publish or save; there is also a manual button in <span class="path">PB Newspaper <i>›</i> Cache</span>. If your host or CDN adds page cache, it must purge on publish and exclude the Newsroom/Login pages and <code>admin-ajax</code>.</p>
+</section>
+
+<section class="doc" id="license" data-title="License & updates" data-keys="freemius price plan agency activate key updates renewal">
+ <p class="kicker">Maintain</p><h2>License &amp; updates</h2>
+ <div class="plans">
+  <div class="plan"><b>Single site</b><div class="price">$59<small>/year · 1 site</small></div><ul class="check"><li>Full theme + Core plugin</li><li>Automatic updates</li><li>All demos &amp; presets</li></ul></div>
+  <div class="plan hot"><b>Agency</b><div class="price">$149<small>/year · up to 10 sites</small></div><ul class="check"><li>Everything in Single</li><li>10 client portals</li><li>License management in-dashboard</li></ul></div>
+ </div>
+ <p>Sales, taxes and the license-key email are handled by <b>Freemius</b>. Activate in the dashboard to unlock automatic updates and account management; status (<i>Not activated / Connected / Active</i>) is shown in <span class="path">PB Newspaper <i>›</i> License</span>. Without activation the theme keeps working fully — you just update manually.</p>
+ <div class="callout warn"><span class="ic">🔑</span><p><b>Never share your license key.</b> It is tied to your account and sites. The theme code itself is GPL-2.0-or-later.</p></div>
+</section>
+
+<section class="doc" id="faq" data-title="FAQ" data-keys="troubleshooting menu duplicate badge webp translate loco cache problem">
+ <p class="kicker">Maintain</p><h2>Frequently asked questions</h2>
+ <details class="faq"><summary>Did the demo import duplicate my content?</summary><div class="a">No — imports are idempotent. Re-importing never duplicates, and <b>Remove demo content</b> deletes only demo items.</div></details>
+ <details class="faq"><summary>My menu is not showing. Why?</summary><div class="a">Assign menus in <span class="path">Appearance <i>›</i> Menus</span> — Primary, Top bar and Footer — or let the Setup Assistant create them. Hidden pages (see <a href="#pages">Pages</a>) never appear in menus.</div></details>
+ <details class="faq"><summary>The live badge looks wrong.</summary><div class="a">The badge follows the real state — live, scheduled, replay or off air. Check the source URL and the programme schedule in <span class="path">PB Newspaper <i>›</i> Live</span>.</div></details>
+ <details class="faq"><summary>Images are not converting to WebP.</summary><div class="a">Your server likely lacks GD/Imagick WebP support. The Images settings screen shows the support status — ask your host to enable it.</div></details>
+ <details class="faq"><summary>Changes don't appear on other devices.</summary><div class="a">Purge your host/CDN page cache. Theme assets are versioned automatically, so browsers always fetch the new files.</div></details>
+ <details class="faq"><summary>How do I translate a string?</summary><div class="a">Use Loco Translate with the text domain <code>pb-newspaper</code>, or edit the <code>.po</code> files in <code>languages/</code>. English, Portuguese, French and Spanish ship with the theme.</div></details>
+ <details class="faq"><summary>Can I re-run the Setup Assistant?</summary><div class="a">Yes, any time from <span class="path">PB Newspaper <i>›</i> Setup Assistant</span>. It recognises existing pages, categories and menus and never duplicates them.</div></details>
+</section>
+
+<section class="doc" id="support" data-title="Support" data-keys="help contact screenshot versions bug report">
+ <p class="kicker">Maintain</p><h2>Support</h2>
+ <p>To get a fast, useful answer, include:</p>
+ <ul class="check">
+  <li>Theme and Core plugin versions (shown in <span class="path">PB Newspaper <i>›</i> License</span>)</li>
+  <li>WordPress and PHP versions</li>
+  <li>Site language</li>
+  <li>A screenshot of the issue and the page URL</li>
+ </ul>
+ <div class="codeblock" id="supportTpl">Subject: PB Newspaper — [short description]
+
+Theme version: 0.7.3-beta
+Core version:
+WordPress / PHP:
+Site language:
+Page URL:
+What I expected:
+What happened:
+Screenshot attached: yes / no<button class="copy" data-copy="supportTpl">Copy</button></div>
+ <div class="prevnext">
+  <a href="#faq"><small>← Previous</small><b>Frequently asked questions</b></a>
+  <a href="#setup-assistant" style="text-align:right"><small>Start again →</small><b>Setup Assistant</b></a>
+ </div>
+ <footer class="docfoot"><span>PB Newspaper Modern · User Guide v0.7.3-beta</span><span>By <b>PB Design System</b></span></footer>
+</section>
+</div></main>
+<aside class="toc"><b>On this page</b><div id="tocList" style="margin-top:10px"></div></aside>
+</div>
+<button id="toTop" aria-label="Back to top">↑</button>
+<script>
+(function(){
+"use strict";
+var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+/* Nav build */
+var groups=[["Getting started",[["overview","Overview"],["requirements","Requirements"],["install","Install & activate"],["setup-assistant","Setup Assistant"],["demos","Demos & presets"]]],
+["Make it yours",[["customize","Customize"],["homepage-builder","Homepage builder"],["pages","Pages you control"]]],
+["Publish",[["newsroom","Newsroom panel"],["live-video","Live, video & gallery"]]],
+["Grow & maintain",[["advertising","Advertising"],["images-performance","Images & performance"],["license","License & updates"],["faq","FAQ"],["support","Support"]]]];
+var n=0,navHtml="";
+groups.forEach(function(g){navHtml+='<div class="navgroup"><button type="button">'+g[0]+'<span>▾</span></button><nav>';
+ g[1].forEach(function(it){n++;navHtml+='<a href="#'+it[0]+'" data-nav="'+it[0]+'"><span class="n">'+(n<10?"0":"")+n+'</span>'+it[1]+'</a>'});
+ navHtml+="</nav></div>"});
+$("#nav").innerHTML=navHtml;
+$$(".navgroup>button").forEach(function(b){b.addEventListener("click",function(){var nav=b.nextElementSibling;var open=nav.style.display!=="none";nav.style.display=open?"none":"";b.querySelector("span").textContent=open?"▸":"▾"})});
+$("#tocList").innerHTML=groups.reduce(function(a,g){return a.concat(g[1])},[]).map(function(it){return '<a href="#'+it[0]+'" data-nav="'+it[0]+'">'+it[1]+'</a>'}).join("");
+/* Scrollspy + progress + toTop */
+var sections=$$("section.doc");
+if("IntersectionObserver" in window){var spy=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){$$("[data-nav]").forEach(function(a){a.classList.toggle("active",a.getAttribute("data-nav")===e.target.id)})}})},{rootMargin:"-20% 0px -65% 0px"});sections.forEach(function(s){spy.observe(s)})}
+window.addEventListener("scroll",function(){var h=document.documentElement;var p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);$("#progress").style.width=(p*100)+"%";$("#toTop").style.display=h.scrollTop>700?"block":"none"},{passive:true});
+$("#toTop").addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})});
+/* Mobile drawer */
+var side=$("#sidebar"),scrim=$("#scrim");
+function drawer(open){side.classList.toggle("open",open);scrim.classList.toggle("on",open)}
+$("#menuBtn").addEventListener("click",function(){drawer(!side.classList.contains("open"))});
+scrim.addEventListener("click",function(){drawer(false)});
+side.addEventListener("click",function(e){if(e.target.closest("a"))drawer(false)});
+/* Theme toggle */
+$("#themeBtn").addEventListener("click",function(){var r=document.documentElement;var dark=r.getAttribute("data-theme")==="dark"||(!r.getAttribute("data-theme")&&window.matchMedia("(prefers-color-scheme: dark)").matches);r.setAttribute("data-theme",dark?"light":"dark")});
+/* Search */
+var index=sections.map(function(s){return{id:s.id,title:s.getAttribute("data-title"),keys:(s.getAttribute("data-title")+" "+(s.getAttribute("data-keys")||"")+" "+s.textContent).toLowerCase(),text:s.textContent.replace(/\s+/g," ").trim()}});
+var search=$("#search"),results=$("#results");
+document.addEventListener("keydown",function(e){if(e.key==="/"&&document.activeElement!==search&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();if(window.innerWidth<=860)drawer(true);search.focus()}if(e.key==="Escape"){results.style.display="none";drawer(false)}});
+search.addEventListener("input",function(){var q=search.value.trim().toLowerCase();if(q.length<2){results.style.display="none";return}
+ var hits=index.filter(function(it){return q.split(/\s+/).every(function(w){return it.keys.indexOf(w)>-1})}).slice(0,7);
+ results.innerHTML=hits.length?hits.map(function(it){var i=it.text.toLowerCase().indexOf(q.split(/\s+/)[0]);var snip=i>40?"…"+it.text.slice(i-30,i+70)+"…":it.text.slice(0,100)+"…";return '<a href="#'+it.id+'"><b>'+it.title+'</b><small>'+snip+'</small></a>'}).join(""):'<a>No results for “'+q+'” — try “live”, “ads” or “menu”.</a>';
+ results.style.display="block"});
+results.addEventListener("click",function(){results.style.display="none";search.value=""});
+document.addEventListener("click",function(e){if(!e.target.closest(".searchbox")&&!e.target.closest("#results"))results.style.display="none"});
+/* Copy buttons */
+$$("[data-copy]").forEach(function(b){b.addEventListener("click",function(){var t=document.getElementById(b.getAttribute("data-copy")).textContent.replace(/Copy$/,"").trim();
+ if(navigator.clipboard)navigator.clipboard.writeText(t);b.textContent="Copied ✓";setTimeout(function(){b.textContent="Copy"},1600)})});
+/* Wizard demo */
+var wiz=[["Welcome 👋","Name your portal and confirm the basics. This is the name readers see in the header and search results.",["Portal name: PB News","Tagline ✓"]],
+["Language & demo","Choose the site language — pages, categories and the Newsroom follow it. Optionally import a demo (always English).",["English","Português","Français","Español"]],
+["Standard pages","About, Advertising, Gallery, Programs, Newsroom and Login are created published, with localized titles and slugs.",["About ✓","Gallery ✓","Programs ✓","Newsroom ✓"]],
+["Categories","The standard set is selected by default. Finish creates what's missing and merges old names — never duplicates.",["World ✓","Politics ✓","Health ✓","Education ✓","Business ✓","Opinion ✓"]],
+["Menus","Main menu, top bar and footer are built from your pages and categories. Reorder them later in Appearance › Menus.",["Main ✓","Top bar ✓","Footer ✓"]],
+["Logo & colours","Upload your logo and pick a palette. No logo yet? The site name shows as text until you add one.",["Logo ✓","Palette: PB Blue"]],
+["Homepage blocks","Choose which blocks the front page shows: ticker, hero, Most Read, Live band, videos and category sections.",["Ticker ✓","Hero ✓","Most Read ✓","Live ✓"]],
+["Done 🎉","Your portal is ready. Re-running the assistant is always safe — nothing is ever duplicated.",["Visit homepage →","Open Newsroom →"]]];
+var wi=0,wTimer=null;
+$("#wizDots").innerHTML=wiz.map(function(){return "<i></i>"}).join("");
+function wizShow(){var s=wiz[wi];$("#wizTitle").textContent=s[0];$("#wizText").textContent=s[1];
+ $("#wizOpts").innerHTML=s[2].map(function(o,i){return '<span class="'+(i===0?"sel":"")+'">'+o+"</span>"}).join("");
+ $$("#wizDots i").forEach(function(d,i){d.className=i<=wi?"done":""});
+ $("#wizCount").textContent="Step "+(wi+1)+" of "+wiz.length;
+ $("#wizNext").textContent=wi===wiz.length-1?"Finish ✓":"Next →";$("#wizBack").style.visibility=wi===0?"hidden":"visible"}
+function wizAuto(){clearInterval(wTimer);wTimer=setInterval(function(){if(wi<wiz.length-1){wi++;wizShow()}else clearInterval(wTimer)},3400)}
+$("#wizNext").addEventListener("click",function(){clearInterval(wTimer);if(wi<wiz.length-1)wi++;wizShow()});
+$("#wizBack").addEventListener("click",function(){clearInterval(wTimer);if(wi>0)wi--;wizShow()});
+$("#wizReplay").addEventListener("click",function(){wi=0;wizShow();wizAuto()});
+wizShow();
+/* Builder demo */
+var blocks=[["Breaking ticker",1],["Rotating hero",1],["Most Read",1],["Live band",1],["Videos",1],["Politics section",1],["Newsletter",0]];
+function renderBlocks(){var list=$("#blockList");list.innerHTML="";
+ blocks.forEach(function(b,i){var d=document.createElement("div");d.className="blk"+(b[1]?"":" off");d.draggable=true;d.dataset.i=i;
+  d.innerHTML='<span class="grip">⠿</span><span>'+b[0]+'</span><span class="sp"></span><button data-act="up" aria-label="Move up">↑</button><button data-act="down" aria-label="Move down">↓</button><button class="eye" data-act="eye" aria-label="Show or hide">'+(b[1]?"👁":"—")+"</button>";
+  d.addEventListener("dragstart",function(e){d.classList.add("drag");e.dataTransfer.setData("text/plain",i)});
+  d.addEventListener("dragend",function(){d.classList.remove("drag")});
+  d.addEventListener("dragover",function(e){e.preventDefault()});
+  d.addEventListener("drop",function(e){e.preventDefault();var from=+e.dataTransfer.getData("text/plain");var item=blocks.splice(from,1)[0];blocks.splice(i,0,item);renderBlocks()});
+  d.addEventListener("click",function(e){var act=e.target.getAttribute("data-act");if(!act)return;
+   if(act==="eye")b[1]=b[1]?0:1;
+   if(act==="up"&&i>0){blocks.splice(i-1,0,blocks.splice(i,1)[0])}
+   if(act==="down"&&i<blocks.length-1){blocks.splice(i+1,0,blocks.splice(i,1)[0])}
+   renderBlocks()});
+  list.appendChild(d)});
+ $("#builderSections").innerHTML=blocks.filter(function(b){return b[1]}).map(function(b){return '<div class="msec"><b>'+b[0]+'</b><div class="bars"><i></i><i></i></div></div>'}).join("")||'<div class="msec">All blocks hidden — the homepage is empty.</div>'}
+renderBlocks();
+/* Palette demo */
+var palettes=[["PB Blue","#2323d6","#0a0a45"],["News Red","#e02b20","#3d0505"],["Forest","#177245","#06281a"],["Royal","#6d28d9","#2a0a5e"],["Sunset","#ea580c","#431407"],["Mono","#111827","#000000"]];
+var sw=$("#swatches");
+palettes.forEach(function(p,i){var b=document.createElement("button");b.className="swatch"+(i===0?" on":"");b.style.background="linear-gradient(135deg,"+p[1]+" 55%,"+p[2]+" 55%)";b.setAttribute("aria-label",p[0]+" palette");b.innerHTML="<span>"+p[0]+"</span>";
+ b.addEventListener("click",function(){$$(".swatch").forEach(function(x){x.classList.remove("on")});b.classList.add("on");
+  $("#paletteSite .mhead").style.background=p[2];$$("[data-pcol]").forEach(function(el){el.style.color=p[1]})});
+ sw.appendChild(b)});
+/* Pages demo */
+var pages=[["about","About","Who we are, team, partners, contacts"],["advertising","Advertising","Formats, advantages, optional prices"],["gallery","Gallery","Albums, filters, lightbox"],["programs","Programs","Schedule, presenters, genres"]];
+$("#pageToggles").innerHTML=pages.map(function(p){return '<div class="togglerow"><b>'+p[1]+'</b><small>'+p[2]+' · public &amp; in menu</small><label class="switch"><input type="checkbox" checked data-page-toggle="'+p[0]+'" aria-label="Show '+p[1]+' page"><i></i></label></div>'}).join("");
+$$("[data-page-toggle]").forEach(function(t){t.addEventListener("change",function(){var item=$('#menuMock [data-page="'+t.getAttribute("data-page-toggle")+'"]');if(item)item.classList.toggle("gone",!t.checked);
+ var small=t.closest(".togglerow").querySelector("small");small.textContent=small.textContent.replace(/·.*$/,"· "+(t.checked?"public & in menu":"hidden — 404 / redirect home"))})});
+/* Newsroom typing demo */
+var headline="City council approves the new transport plan",nrTimer=null;
+function nrPlay(){clearInterval(nrTimer);var el=$("#nrTitle");el.innerHTML="&nbsp;";$("#nrDone").classList.remove("show");var i=0;
+ nrTimer=setInterval(function(){i++;el.textContent=headline.slice(0,i);if(i>=headline.length){clearInterval(nrTimer);setTimeout(function(){$("#nrDone").classList.add("show")},650)}},46)}
+$("#nrReplay").addEventListener("click",nrPlay);
+$("#nrPublish").addEventListener("click",function(){$("#nrDone").classList.add("show")});
+/* Live states */
+var liveData={live:["● LIVE","","Evening News — live now",1],soon:["◷ STARTS 20:00","soon","Evening News starts at 20:00",0],replay:["↺ REPLAY","replay","Watch the replay of Evening News",0],off:["OFF AIR","off","Next programme: Morning Show, 07:00",0]};
+$("#liveStates").addEventListener("click",function(e){var b=e.target.closest("[data-state]");if(!b)return;
+ $$("#liveStates .smallbtn").forEach(function(x){x.classList.toggle("on",x===b)});
+ var d=liveData[b.getAttribute("data-state")],badge=$("#liveBadge");
+ badge.textContent=d[0];badge.className="badge "+d[1];$("#liveCaption").textContent=d[2];
+ $("#liveScore").style.display=d[3]?"":"none";$("#playBtn").style.animation=d[3]?"":"none"});
+$("#playBtn").addEventListener("click",function(){this.textContent=this.textContent==="▶"?"❚❚":"▶"});
+/* Ad map */
+var ads={top:["728×90","Leaderboard — Top","Above the header on every page. Your most visible inventory."],
+band:["728×90","Leaderboard — Homepage band","Between homepage sections, seen by every front-page reader."],
+liveband:["728×90","Leaderboard — Live band","Beside the live player while audiences are watching."],
+mostread:["300×250","MPU — Most Read","Next to the Most Read ranking on the homepage."],
+article:["300×250","MPU — Article","In the article sidebar, beside long-form reading."],
+category:["300×250","MPU — Category","On category archives such as Politics or Sport."],
+video:["300×250","MPU — Video","On video pages, next to the player."],
+live:["300×250","MPU — Live page","On the Live page under the broadcast."]};
+$$("[data-ad]").forEach(function(slot){slot.addEventListener("click",function(){$$("[data-ad]").forEach(function(x){x.classList.toggle("on",x===slot)});
+ var a=ads[slot.getAttribute("data-ad")];$("#adSize").textContent=a[0];$("#adName").textContent=a[1];$("#adText").textContent=a[2]})});
+/* Before/after */
+var ba=$("#ba"),after=$("#baAfter"),range=$("#baRange");
+function baSet(){var v=+range.value;after.style.clipPath="inset(0 0 0 "+v+"%)"}
+range.addEventListener("input",baSet);baSet();
+/* Auto-play demos when visible */
+if("IntersectionObserver" in window){var played={};
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting||played[e.target.id])return;played[e.target.id]=1;
+  if(e.target.id==="wizDemo")wizAuto();if(e.target.id==="newsroom")nrPlay()})},{threshold:.35});
+ io.observe($("#wizDemo"));io.observe($("#newsroom"))}
+})();
+</script>
+</body>
+</html>
