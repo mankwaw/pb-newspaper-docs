@@ -88,3 +88,9 @@ This repository contains documentation only. The theme source code is distribute
 <p align="center">
   PB Newspaper Modern Theme · By PB Design System · Version documented: 0.7.4-beta
 </p>
+
+
+## Support contacts
+
+- Email: pb.desystems@pm.me
+- WhatsApp: [+244 955 583 402](https://wa.me/244955583402)
