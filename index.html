@@ -7,7 +7,7 @@
 <link rel="icon" href="data:,">
 <title>PB Newspaper — User Guide</title>
 <!-- PB Newspaper Documentation 0.7.4-beta -->
-<meta name="description" content="Professional end-user documentation for PB Newspaper Modern: setup, customization, homepage builder, pages, Newsroom, live, advertising, images and license.">
+<meta name="description" content="Professional end-user documentation for PB Newspaper Modern: video tutorials, setup, customization, homepage builder, pages, Newsroom, live, advertising, images and license.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -154,6 +154,23 @@ aside.toc{position:sticky;top:64px;height:calc(100dvh - 64px);overflow:auto;padd
 .ba .tag{position:absolute;top:12px;background:#000b;color:#fff;font:700 11.5px "JetBrains Mono";padding:5px 10px;border-radius:7px}.ba .tag.l{left:12px}.ba .tag.r{right:12px}
 .statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
 .stat{background:var(--bg);border:1px solid var(--line);border-radius:13px;padding:15px;text-align:center}.stat b{font-size:24px;display:block}.stat span{font-size:12.5px;color:var(--ink3)}
+/* video tutorials */
+.ytgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+.ytcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.ytfacade{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;background:radial-gradient(120% 140% at 20% 0%,#2b2bb8,#0a0a45 60%);cursor:pointer;overflow:hidden}
+.ytfacade img{width:100%;height:100%;object-fit:cover;display:block}
+.ytfacade iframe{width:100%;height:100%;border:0;display:block}
+.ytplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:62px;height:62px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:22px;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .2s}
+.ytfacade:hover .ytplay,.ytfacade:focus-visible .ytplay{transform:translate(-50%,-50%) scale(1.08)}
+.ytdur{position:absolute;right:10px;bottom:10px;background:#000c;color:#fff;font:700 12px "JetBrains Mono";padding:4px 8px;border-radius:7px}
+.ytfacade-soon{cursor:default;display:grid;place-items:center}
+.ytsoon{color:#fff;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:13px;border:1.5px solid #ffffff66;border-radius:99px;padding:9px 16px}
+.ytmeta{display:flex;gap:12px;padding:14px 16px;align-items:flex-start}
+.ytnum{font:800 13px "JetBrains Mono";color:#fff;background:var(--deep);border-radius:8px;padding:5px 8px;flex:none}
+.ytmeta b{display:block;font-size:15px;line-height:1.35}
+.ytmeta small{color:var(--ink3);font-size:12.5px}
+.ytcard.soon{opacity:.82}
+@media(max-width:860px){.ytgrid{grid-template-columns:1fr}}
 /* faq */
 details.faq{background:var(--panel);border:1px solid var(--line);border-radius:13px;margin-bottom:10px;overflow:hidden}
 details.faq summary{cursor:pointer;padding:16px 18px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
@@ -204,7 +221,7 @@ footer.docfoot{margin-top:44px;border-top:1px solid var(--line);padding-top:22px
  <p class="eyebrow">PB Newspaper Modern · Documentation</p>
  <h1>Run your news portal like a newsroom.</h1>
  <p class="lede">The complete end-user guide: install in minutes, shape the homepage with a drag-and-drop builder, publish from the frontend Newsroom, go live, sell advertising — no code required.</p>
- <div class="herocta"><a class="btn" href="#setup-assistant">Start with the Setup Assistant</a><a class="btn ghost" href="#homepage-builder">▶ Try the builder demo</a></div>
+ <div class="herocta"><a class="btn" href="#setup-assistant">Start with the Setup Assistant</a><a class="btn ghost" href="#tutorials">▶ Watch the video tutorials</a><a class="btn ghost" href="#homepage-builder">Try the builder demo</a></div>
  <div class="quick">
   <a href="#install"><span class="ic">⬇️</span><b>Install</b><span>Theme + Core plugin, requirements and first steps.</span></a>
   <a href="#newsroom"><span class="ic">🗞️</span><b>Newsroom</b><span>Publish news, video and live without wp-admin.</span></a>
@@ -213,7 +230,7 @@ footer.docfoot{margin-top:44px;border-top:1px solid var(--line);padding-top:22px
  <figure class="shot">
   <div class="browserbar"><i></i><i></i><i></i><span>yourportal.com — homepage screenshot</span></div>
   <img src="assets/homepage.png" alt="PB Newspaper Modern Theme cover artwork">
-  <figcaption><b>Screenshot placeholder.</b> Theme cover artwork — replace this frame with a capture of your live homepage (ticker, rotating hero, category sections and Most Read) when publishing the guide.</figcaption>
+  <figcaption>PB Newspaper Modern Theme — editorial homepage with ticker, rotating hero, category sections and Most Read.</figcaption>
  </figure>
 
 <section class="doc" id="overview" data-title="Overview" data-keys="what is pb newspaper features portal news sports entertainment">
@@ -228,6 +245,96 @@ footer.docfoot{margin-top:44px;border-top:1px solid var(--line);padding-top:22px
   <li>English by default, with Portuguese, French and Spanish translations included.</li>
  </ul>
  <div class="callout note"><span class="ic">🌍</span><p><b>Language follows WordPress.</b> Set <span class="path">Settings <i>›</i> General <i>›</i> Site Language</span> and the whole portal — including Newsroom/Login titles and URLs — follows it. A multilingual plugin (WPML, Polylang) can switch language per visitor.</p></div>
+</section>
+
+<section class="doc" id="tutorials" data-title="Video tutorials" data-keys="video tutorials youtube watch install setup assistant demos customize homepage newsroom live advertising performance seo license import export faq">
+ <p class="kicker">Getting started</p><h2>Video tutorials</h2>
+ <p>Watch the series in order — each short video follows this guide, section by section. Press play and the YouTube player loads right here. Tutorials <b>11 and 12</b> are publishing soon.</p>
+ <div class="ytgrid">
+  <article class="ytcard">
+   <button type="button" class="ytfacade" data-yt="sgYEJhuLhGg" data-title="Install PB Newspaper in WordPress (Core + Child)" aria-label="Play tutorial 01: Install PB Newspaper in WordPress (Core + Child)">
+    <img src="https://i.ytimg.com/vi/sgYEJhuLhGg/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+    <span class="ytplay" aria-hidden="true">▶</span><span class="ytdur">1:59</span>
+   </button>
+   <div class="ytmeta"><span class="ytnum">01</span><div><b>Install PB Newspaper in WordPress (Core + Child)</b><small><a href="#install">Read this section ↓</a> · <a href="https://youtu.be/sgYEJhuLhGg" target="_blank" rel="noopener">Watch on YouTube ↗</a></small></div></div>
+  </article>
+  <article class="ytcard">
+   <button type="button" class="ytfacade" data-yt="JZvANP7PC68" data-title="Setup Assistant: fresh WordPress to news portal" aria-label="Play tutorial 02: Setup Assistant: fresh WordPress to news portal">
+    <img src="https://i.ytimg.com/vi/JZvANP7PC68/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+    <span class="ytplay" aria-hidden="true">▶</span><span class="ytdur">2:06</span>
+   </button>
+   <div class="ytmeta"><span class="ytnum">02</span><div><b>Setup Assistant: fresh WordPress to news portal</b><small><a href="#setup-assistant">Read this section ↓</a> · <a href="https://youtu.be/JZvANP7PC68" target="_blank" rel="noopener">Watch on YouTube ↗</a></small></div></div>
+  </article>
+  <article class="ytcard">
+   <button type="button" class="ytfacade" data-yt="HhIB8tQuTlg" data-title="Import a demo &amp; switch presets" aria-label="Play tutorial 03: Import a demo &amp; switch presets">
+    <img src="https://i.ytimg.com/vi/HhIB8tQuTlg/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+    <span class="ytplay" aria-hidden="true">▶</span><span class="ytdur">1:59</span>
+   </button>
+   <div class="ytmeta"><span class="ytnum">03</span><div><b>Import a demo &amp; switch presets</b><small><a href="#demos">Read this section ↓</a> · <a href="https://youtu.be/HhIB8tQuTlg" target="_blank" rel="noopener">Watch on YouTube ↗</a></small></div></div>
+  </article>
+  <article class="ytcard">
+   <button type="button" class="ytfacade" data-yt="A5nDwhmCKRo" data-title="Customize identity, colours, typography &amp; header" aria-label="Play tutorial 04: Customize identity, colours, typography &amp; header">
+    <img src="https://i.ytimg.com/vi/A5nDwhmCKRo/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+    <span class="ytplay" aria-hidden="true">▶</span><span class="ytdur">2:20</span>
+   </button>
+   <div class="ytmeta"><span class="ytnum">04</span><div><b>Customize identity, colours, typography &amp; header</b><small><a href="#customize">Read this section ↓</a> · <a href="https://youtu.be/A5nDwhmCKRo" target="_blank" rel="noopener">Watch on YouTube ↗</a></small></div></div>
+  </article>
+  <article class="ytcard">
+   <button type="button" class="ytfacade" data-yt="isya0vVaYmo" data-title="Homepage builder: drag, reorder &amp; configure blocks" aria-label="Play tutorial 05: Homepage builder: drag, reorder &amp; configure blocks">
+    <img src="https://i.ytimg.com/vi/isya0vVaYmo/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+    <span class="ytplay" aria-hidden="true">▶</span><span class="ytdur">2:04</span>
+   </button>
+   <div class="ytmeta"><span class="ytnum">05</span><div><b>Homepage builder: drag, reorder &amp; configure blocks</b><small><a href="#homepage-builder">Read this section ↓</a> · <a href="https://youtu.be/isya0vVaYmo" target="_blank" rel="noopener">Watch on YouTube ↗</a></small></div></div>
+  </article>
+  <article class="ytcard">
+   <button type="button" class="ytfacade" data-yt="koxoPcFnXAQ" data-title="Pages you control: About, Advertising, Gallery, Programs" aria-label="Play tutorial 06: Pages you control: About, Advertising, Gallery, Programs">
+    <img src="https://i.ytimg.com/vi/koxoPcFnXAQ/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+    <span class="ytplay" aria-hidden="true">▶</span><span class="ytdur">2:15</span>
+   </button>
+   <div class="ytmeta"><span class="ytnum">06</span><div><b>Pages you control: About, Advertising, Gallery, Programs</b><small><a href="#pages">Read this section ↓</a> · <a href="https://youtu.be/koxoPcFnXAQ" target="_blank" rel="noopener">Watch on YouTube ↗</a></small></div></div>
+  </article>
+  <article class="ytcard">
+   <button type="button" class="ytfacade" data-yt="uTLLsGEy3BY" data-title="Newsroom panel: publish without wp-admin" aria-label="Play tutorial 07: Newsroom panel: publish without wp-admin">
+    <img src="https://i.ytimg.com/vi/uTLLsGEy3BY/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+    <span class="ytplay" aria-hidden="true">▶</span><span class="ytdur">2:17</span>
+   </button>
+   <div class="ytmeta"><span class="ytnum">07</span><div><b>Newsroom panel: publish without wp-admin</b><small><a href="#newsroom">Read this section ↓</a> · <a href="https://youtu.be/uTLLsGEy3BY" target="_blank" rel="noopener">Watch on YouTube ↗</a></small></div></div>
+  </article>
+  <article class="ytcard">
+   <button type="button" class="ytfacade" data-yt="nL7KQGJl7iw" data-title="Live, video &amp; gallery with real badges" aria-label="Play tutorial 08: Live, video &amp; gallery with real badges">
+    <img src="https://i.ytimg.com/vi/nL7KQGJl7iw/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+    <span class="ytplay" aria-hidden="true">▶</span><span class="ytdur">2:12</span>
+   </button>
+   <div class="ytmeta"><span class="ytnum">08</span><div><b>Live, video &amp; gallery with real badges</b><small><a href="#live-video">Read this section ↓</a> · <a href="https://youtu.be/nL7KQGJl7iw" target="_blank" rel="noopener">Watch on YouTube ↗</a></small></div></div>
+  </article>
+  <article class="ytcard">
+   <button type="button" class="ytfacade" data-yt="bHLJW-H8RmY" data-title="Advertising: 8 positions, 2 formats" aria-label="Play tutorial 09: Advertising: 8 positions, 2 formats">
+    <img src="https://i.ytimg.com/vi/bHLJW-H8RmY/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+    <span class="ytplay" aria-hidden="true">▶</span><span class="ytdur">1:51</span>
+   </button>
+   <div class="ytmeta"><span class="ytnum">09</span><div><b>Advertising: 8 positions, 2 formats</b><small><a href="#advertising">Read this section ↓</a> · <a href="https://youtu.be/bHLJW-H8RmY" target="_blank" rel="noopener">Watch on YouTube ↗</a></small></div></div>
+  </article>
+  <article class="ytcard">
+   <button type="button" class="ytfacade" data-yt="6gOIVTSysWw" data-title="Performance &amp; SEO: WebP images, cache, schema" aria-label="Play tutorial 10: Performance &amp; SEO: WebP images, cache, schema">
+    <img src="https://i.ytimg.com/vi/6gOIVTSysWw/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+    <span class="ytplay" aria-hidden="true">▶</span><span class="ytdur">1:48</span>
+   </button>
+   <div class="ytmeta"><span class="ytnum">10</span><div><b>Performance &amp; SEO: WebP images, cache, schema</b><small><a href="#images-performance">Read this section ↓</a> · <a href="https://youtu.be/6gOIVTSysWw" target="_blank" rel="noopener">Watch on YouTube ↗</a></small></div></div>
+  </article>
+  <article class="ytcard soon">
+   <div class="ytfacade ytfacade-soon" aria-label="Tutorial 11 coming soon">
+    <span class="ytsoon">Coming soon</span><span class="ytdur">1:50</span>
+   </div>
+   <div class="ytmeta"><span class="ytnum">11</span><div><b>License, updates &amp; support explained</b><small><a href="#license">Read this section ↓</a> · Video publishing soon</small></div></div>
+  </article>
+  <article class="ytcard soon">
+   <div class="ytfacade ytfacade-soon" aria-label="Tutorial 12 coming soon">
+    <span class="ytsoon">Coming soon</span><span class="ytdur">2:13</span>
+   </div>
+   <div class="ytmeta"><span class="ytnum">12</span><div><b>Import, export, reset &amp; FAQ</b><small><a href="#faq">Read this section ↓</a> · Video publishing soon</small></div></div>
+  </article>
+ </div>
+ <div class="callout note"><span class="ic">▶</span><p>Prefer the full playlist? Watch <b>PB Newspaper Tutorials</b> on the <a href="https://www.youtube.com/@pbdesignsystems" target="_blank" rel="noopener">PB Design Systems YouTube channel</a>.</p></div>
 </section>
 
 <section class="doc" id="requirements" data-title="Requirements" data-keys="wordpress php version hosting server gd imagick webp">
@@ -499,7 +606,7 @@ Screenshot attached: yes / no<button class="copy" data-copy="supportTpl">Copy</b
 "use strict";
 var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
 /* Nav build */
-var groups=[["Getting started",[["overview","Overview"],["requirements","Requirements"],["install","Install & activate"],["setup-assistant","Setup Assistant"],["demos","Demos & presets"]]],
+var groups=[["Getting started",[["overview","Overview"],["tutorials","Video tutorials"],["requirements","Requirements"],["install","Install & activate"],["setup-assistant","Setup Assistant"],["demos","Demos & presets"]]],
 ["Make it yours",[["customize","Customize"],["homepage-builder","Homepage builder"],["pages","Pages you control"]]],
 ["Publish",[["newsroom","Newsroom panel"],["live-video","Live, video & gallery"]]],
 ["Grow & maintain",[["advertising","Advertising"],["images-performance","Images & performance"],["license","License & updates"],["faq","FAQ"],["support","Support"]]]];
@@ -615,6 +722,16 @@ $$("[data-ad]").forEach(function(slot){slot.addEventListener("click",function(){
 var ba=$("#ba"),after=$("#baAfter"),range=$("#baRange");
 function baSet(){var v=+range.value;after.style.clipPath="inset(0 0 0 "+v+"%)"}
 range.addEventListener("input",baSet);baSet();
+/* Video tutorials: click-to-play YouTube facade (nothing loads until play) */
+$$(".ytfacade[data-yt]").forEach(function(btn){btn.addEventListener("click",function(){
+ var id=btn.getAttribute("data-yt"),title=btn.getAttribute("data-title")||"PB Newspaper tutorial";
+ var wrap=document.createElement("div");wrap.className="ytfacade";
+ var frame=document.createElement("iframe");
+ frame.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(id)+"?autoplay=1&rel=0";
+ frame.title=title;frame.loading="lazy";frame.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+ frame.allowFullscreen=true;frame.referrerPolicy="strict-origin-when-cross-origin";
+ wrap.appendChild(frame);btn.replaceWith(wrap);frame.focus();
+})});
 /* Auto-play demos when visible */
 if("IntersectionObserver" in window){var played={};
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting||played[e.target.id])return;played[e.target.id]=1;

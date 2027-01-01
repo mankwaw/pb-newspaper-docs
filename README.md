@@ -28,6 +28,7 @@ The guide is written for site owners, editors and newsroom teams. It includes st
 
 ## What the guide covers
 
+- Video tutorials (01-10 on YouTube, embedded in the guide; 11-12 publishing soon)
 - Installation and first-time setup with the Setup Assistant
 - Demo content and one-click presets
 - Theme customization: identity, colours, typography and header styles
